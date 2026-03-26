@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Secure Data Intelligence Platform</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>AI Secure Data Intelligence Platform</h1>
+
+      <section class="card">
+        <h2>Input</h2>
+
+        <label class="field">
+          <span>Paste logs/text</span>
+          <textarea id="content" rows="10" placeholder="Paste text/log content here..."></textarea>
+        </label>
+
+        <div class="previewWrap">
+          <div class="previewTitle">Risky lines preview</div>
+          <div id="logPreview" class="logPreview">Submit to highlight risky lines.</div>
+        </div>
+
+        <div class="row">
+          <label class="field">
+            <span>Upload .log / .txt</span>
+            <input id="fileInput" type="file" accept=".log,.txt,text/plain" />
+          </label>
+        </div>
+
+        <div class="row options">
+          <label class="check">
+            <input id="mask" type="checkbox" checked />
+            <span>mask</span>
+          </label>
+
+          <label class="check">
+            <input id="logAnalysis" type="checkbox" checked />
+            <span>log_analysis</span>
+          </label>
+
+          <label class="check">
+            <input id="blockHighRisk" type="checkbox" />
+            <span>block_high_risk</span>
+          </label>
+        </div>
+
+        <button id="submitBtn" class="btn">Submit</button>
+
+        <div id="loadingRow" class="loadingRow" style="display:none;">
+          <div class="spinner" aria-hidden="true"></div>
+          <div class="loadingText">Analyzing...</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Results</h2>
+
+        <div class="grid">
+          <div class="stat">
+            <div class="label">Risk level</div>
+            <div id="riskLevel" class="badge badge-low">-</div>
+          </div>
+          <div class="stat">
+            <div class="label">Risk score</div>
+            <div id="riskScore" class="value">-</div>
+            <div class="progress" aria-label="Risk score progress">
+              <div id="riskProgressBar" class="progress-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <h3>Findings</h3>
+        <ul id="findingsList" class="list"></ul>
+
+        <h3>Insights</h3>
+        <ul id="insightsList" class="list"></ul>
+
+        <div id="errorBox" class="error" style="display:none;"></div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
